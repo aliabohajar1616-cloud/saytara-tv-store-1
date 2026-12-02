@@ -572,6 +572,48 @@
   border: 1px solid rgba(255, 193, 7, 0.45);
   object-fit: contain;
 }
+/* السماح بالتمرير السلس باللمس داخل نافذة الطلب والوصول لأسفلها */
+#orderModal,
+.modal-overlay {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.modal-box {
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  padding-bottom: 24px !important;
+}
+
+/* ترتيب خانات النسخ: 2 جنب بعض على الهاتف لتقليل الطول وتسهيل اللمس */
+@media (max-width: 768px) {
+  .bank-payment-card > div:last-child,
+  .bank-copy-grid,
+  .bank-copy-list,
+  .copy-items {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .bank-payment-card > div:last-child > div,
+  .bank-copy-item {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 8px !important;
+    min-width: 0 !important;
+  }
+
+  .bank-copy-btn {
+    width: 100% !important;
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    padding: 6px 8px !important;
+  }
+}
 
 
                
