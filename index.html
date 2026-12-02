@@ -1126,72 +1126,66 @@ if (!isTransferProofSelected()) return;
     "نوع التفعيل: " + currentOrder.activation + "\n" +
     "المدة: " + currentOrder.duration + "\n" +
     "السعر: " + currentOrder.price + "\n" +
-    "الاسم الثلاثي: " + "fuLlName +\n" +
-    "رقم الهاتف: " + phone + "\n" +
+    "الاسم الثلاثي: " + "fullName +\n" +
+    "رقم الهاتف: " + phone() + "\n" +
     "رابط الصورة:  " + currentOrder.imageUrl + "\n"
       + "إيصال التحويل: تم اختياره وجاهز للإرسال في المحادثة";  
 
     const whatsappUrl = "https://wa.me/" + MERCHANT_PHONE + "?text=" + encodeURIComponent(message);
     window.open(whatsappUrl, "_blank");
     closeOrderModal();
+function isTransferProofSelected() {
+  const proofInput = document.getElementById("transferProofFile");
+  return Boolean(proofInput && proofInput.files && proofInput.files.length > 0);
+}
 
+function sendWhatsAppOrder() {
+  const fullNameInput = document.getElementById("customerName");
+  const phoneInput = document.getElementById("customerPhone");
+  const errorMsg = document.getElementById("errorMsg");
 
-    // إغلاق النافذة عند الضغط خارجها
-    document.getElementById("orderModal").addEventListener("click", function (e) {
-      if (e.target === this) {
-        closeOrderModal();
-      }
-    });
-function copyField(elementId, buttonEl) {
-  const el = document.getElementById(elementId);
-  if (!el) return;
-  const text = el.textContent.trim();
+  const fullName = fullNameInput ? fullNameInput.value.trim() : "";
+  const phone = phoneInput ? phoneInput.value.trim() : "";
 
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      showCopiedState(buttonEl);
-    }).catch(() => {
-      fallbackCopyText(text, buttonEl);
-    });
-  } else {
-    fallbackCopyText(text, buttonEl);
+  if (!fullName || !phone) {
+    if (errorMsg) {
+      errorMsg.style.display = "block";
+    }
+    return;
   }
+
+  if (!isTransferProofSelected()) {
+    if (errorMsg) {
+      errorMsg.style.display = "block";
+    }
+    return;
+  }
+
+  if (errorMsg) {
+    errorMsg.style.display = "none";
+  }
+
+  const message =
+    "متجر السيطرة - طلب اشتراك جديد\n\n" +
+    "الاشتراك: " + (currentOrder?.title || "") + "\n" +
+    "نوع التفعيل: " + (currentOrder?.activation || "") + "\n" +
+    "المدة: " + (currentOrder?.duration || "") + "\n" +
+    "السعر: " + (currentOrder?.price || "") + "\n" +
+    "الاسم الثلاثي: " + fullName + "\n" +
+    "رقم الهاتف: " + phone + "\n" +
+    "رابط الصورة: " + (currentOrder?.imageUrl || "") + "\n" +
+    "إيصال التحويل: تم اختياره وجاهز للإرسال في المحادثة";
+
+  const whatsappUrl =         
+    "https://wa.me/" +
+    MERCHANT_PHONE +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappUrl, "_blank");
+  closeOrderModal();
 }
 
-function fallbackCopyText(text, buttonEl) {
-  const tempInput = document.createElement("textarea");
-  tempInput.value = text;
-  document.body.appendChild(tempInput);
-  tempInput.select();
-  document.execCommand("copy");
-  document.body.removeChild(tempInput);
-  showCopiedState(buttonEl);
-}
-
-function showCopiedState(buttonEl) {
-  if (!buttonEl) return;
-  const oldLabel = buttonEl.textContent;
-  buttonEl.textContent = "تم النسخ";
-  setTimeout(() => {
-    buttonEl.textContent = oldLabel;
-  }, 1400);
-}
-
-function handleProofChange(event) {
-  const file = event.target.files && event.target.files[0];
-  const preview = document.getElementById("transferProofPreview");
-  const titleEl = document.getElementById("transferProofTitle");
-
-  if (!file || !preview || !titleEl) return;
-
-  const reader = new FileReader();
-  reader.onload = function (e) {
-    preview.src = e.target.result;
-    preview.style.display = "block";
-    titleEl.textContent = "تم اختيار صورة التحويل بنجاح (اضغط لتغييرها)";
-  };
-  reader.readAsDataURL(file);
-}
 
 
 
