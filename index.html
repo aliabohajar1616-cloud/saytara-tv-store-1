@@ -460,7 +460,121 @@
     border-radius: 9px;
   }
 }
+/* قسم بيانات الحساب المصرفي داخل نافذة الطلب */
+.bank-payment-card {
+  background: rgba(11, 10, 18, 0.85);
+  border: 1px solid rgba(255, 193, 7, 0.38);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
 
+.bank-payment-title {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.bank-card-img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.bank-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 7px;
+  font-size: 0.82rem;
+}
+
+.bank-data-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bank-data-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.bank-data-val {
+  color: var(--gold-light);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.bank-copy-btn {
+  background: rgba(109, 40, 217, 0.5);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bank-copy-btn:hover {
+  background: rgba(109, 40, 217, 0.8);
+}
+
+/* خانة رفع صورة إيصال التحويل */
+.transfer-proof-box {
+  border: 1.5px dashed rgba(255, 193, 7, 0.55);
+  background: rgba(255, 193, 7, 0.04);
+  border-radius: 12px;
+  padding: 11px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+}
+
+.transfer-proof-box input[type="file"] {
+  display: none;
+}
+
+.transfer-proof-text {
+  color: var(--gold-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+  display: block;
+}
+
+.transfer-proof-sub {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  margin-top: 3px;
+  display: block;
+}
+
+.transfer-proof-preview {
+  display: none;
+  max-width: 100%;
+  max-height: 135px;
+  margin: 9px auto 0;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  object-fit: contain;
+}
+
+
+           
   </style>
 </head>
 <body>
@@ -842,11 +956,62 @@
         <input type="tel" id="customerPhone" placeholder="مثال: 0912345678" />
       </div>
 
-      <div class="error-msg" id="errorMsg">يرجى إدخال الاسم الثلاثي ورقم الهاتف لإرسال الطلب.</div>
+<div class="bank-payment-card">
+  <div class="bank-payment-title">بيانات الحساب المصرفي للتحويل</div>
+
+  <!-- غيّر مسار الصورة حسب مكان حفظها في المستودع مثل ith0.jpg أو assets/ith0.jpg -->
+  <img src="ith0.jpg" alt="صورة بيانات الحساب المصرفي" class="bank-card-img" onerror="this.style.display='none'" />
+
+  <div class="bank-data-row">
+    <div class="bank-data-info">
+      <span class="bank-data-label">اسم المستفيد</span>
+      <span class="bank-data-val" id="bankHolderName">أمجد محمد لامين</span>
+    </div>
+    <button type="button" class="bank-copy-btn" onclick="copyField('bankHolderName', this)">نسخ الاسم</button>
+  </div>
+
+  <div class="bank-data-row">
+    <div class="bank-data-info">
+      <span class="bank-data-label">المصرف / الفرع</span>
+      <span class="bank-data-val" id="bankBranchName">مصرف الجمهورية - الجمهورية ون باي</span>
+    </div>
+    <button type="button" class="bank-copy-btn" onclick="copyField('bankBranchName', this)">نسخ الفرع</button>
+  </div>
+
+  <div class="bank-data-row">
+    <div class="bank-data-info">
+      <span class="bank-data-label">رقم الحساب</span>
+      <span class="bank-data-val" id="bankAccountNum">095201000055029</span>
+    </div>
+    <button type="button" class="bank-copy-btn" onclick="copyField('bankAccountNum', this)">نسخ الحساب</button>
+  </div>
+
+  <div class="bank-data-row">
+    <div class="bank-data-info">
+      <span class="bank-data-label">رقم IBAN</span>
+      <span class="bank-data-val" id="bankIbanNum">LY73002095095201000055029</span>
+    </div>
+    <button type="button" class="bank-copy-btn" onclick="copyField('bankIbanNum', this)">نسخ IBAN</button>
+  </div>
+</div>
+<div class="proof-box"   >
+        <label for="transferProofFile">صورة إيصال التحويل (إجبارية)</label>
+        <input type="file" id="transferProofFile" accept="image/*" onchange="handleProofChange(event)">
+        <img id="proofPreview" alt="معاينة إيصال التحويل" style="display:none; max-width:100%; border-radius:8px; margin-top:8px;">
+      </div>
+
+      <div class="error-msg" id="errorMsg" style="display:none; color:#ff6b6b; margin-top:8px;">
+        يرجى إدخال الاسم ورقم الهاتف وإرفاق صورة إيصال التحويل قبل إرسال الطلب
+      </div>
 
       <button type="button" class="submit-order-btn" onclick="sendWhatsAppOrder()">اطلب الآن</button>
     </div>
   </div>
+
+
+    
+
+  
 
   <footer>
     متجر السيطرة TV &copy; 2026 — جميع الحقوق محفوظة
@@ -895,7 +1060,7 @@
 
     function closeOrderModal() {
       document.getElementById("orderModal").classList.remove("active");
-    }
+    }   
 function sendWhatsAppOrder() {
   const fullName = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
@@ -905,23 +1070,29 @@ function sendWhatsAppOrder() {
     errorMsg.style.display = "block";
     return;
   }
+   
+if (!isTransferProofSelected()) return;
+}
+
 
   errorMsg.style.display = "none";
 
   const message =
+
     "طلب اشتراك جديد - متجر السيطرة TV\n\n" +
     "الاشتراك: " + currentOrder.title + "\n" +
     "نوع التفعيل: " + currentOrder.activation + "\n" +
     "المدة: " + currentOrder.duration + "\n" +
     "السعر: " + currentOrder.price + "\n" +
-    "الاسم الثلاثي: " + fullName + "\n" +
+    "الاسم الثلاثي: " + "fuLlName +\n" +
     "رقم الهاتف: " + phone + "\n" +
-    "رابط الصورة: " + currentOrder.imageUrl;
+    "رابط الصورة:  " + currentOrder.imageUrl + "\n"
+      + "إيصال التحويل: تم اختياره وجاهز للإرسال في المحادثة";  
 
-  const whatsappUrl = "https://wa.me/" + MERCHANT_PHONE + "?text=" + encodeURIComponent(message);
-  window.open(whatsappUrl, "_blank");
-  closeOrderModal();
-}
+    const whatsappUrl = "https://wa.me/" + MERCHANT_PHONE + "?text=" + encodeURIComponent(message);
+    window.open(whatsappUrl, "_blank");
+    closeOrderModal();
+
 
     // إغلاق النافذة عند الضغط خارجها
     document.getElementById("orderModal").addEventListener("click", function (e) {
@@ -929,6 +1100,59 @@ function sendWhatsAppOrder() {
         closeOrderModal();
       }
     });
+function copyField(elementId, buttonEl) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const text = el.textContent.trim();
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showCopiedState(buttonEl);
+    }).catch(() => {
+      fallbackCopyText(text, buttonEl);
+    });
+  } else {
+    fallbackCopyText(text, buttonEl);
+  }
+}
+
+function fallbackCopyText(text, buttonEl) {
+  const tempInput = document.createElement("textarea");
+  tempInput.value = text;
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  document.execCommand("copy");
+  document.body.removeChild(tempInput);
+  showCopiedState(buttonEl);
+}
+
+function showCopiedState(buttonEl) {
+  if (!buttonEl) return;
+  const oldLabel = buttonEl.textContent;
+  buttonEl.textContent = "تم النسخ";
+  setTimeout(() => {
+    buttonEl.textContent = oldLabel;
+  }, 1400);
+}
+
+function handleProofChange(event) {
+  const file = event.target.files && event.target.files[0];
+  const preview = document.getElementById("transferProofPreview");
+  const titleEl = document.getElementById("transferProofTitle");
+
+  if (!file || !preview || !titleEl) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    preview.src = e.target.result;
+    preview.style.display = "block";
+    titleEl.textContent = "تم اختيار صورة التحويل بنجاح (اضغط لتغييرها)";
+  };
+  reader.readAsDataURL(file);
+}
+
+
+
   </script>
 
 </body>
