@@ -3,622 +3,599 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر السيطرة TV | منصة الاشتراكات الرقمية المعتمدة</title>
+  <title>متجر السيطرة TV — منصة الاشتراكات الرقمية المعتمدة</title>
   <style>
-    :root {
-      --bg-dark: #0e0b16;
-      --bg-card: #161324;
-      --bg-inner: #1d192e;
-      --purple-bar: #5b21b6;
-      --purple-btn: #6d28d9;
-      --purple-btn-hover: #7c3aed;
-      --gold: #f5b800;
-      --gold-hover: #ffca28;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --border-gold: rgba(245, 184, 0, 0.35);
-      --text-main: #ffffff;
-      --text-muted: #a8a3b8;
-      --danger: #ef4444;
-      --success: #22c55e;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #1d1730 0%, var(--bg-dark) 65%);
-      color: var(--text-main);
-      min-height: 100vh;
+      background: #0d0b14;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       line-height: 1.6;
+      min-height: 100vh;
     }
 
-    /* الترويسة */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 50px;
+    }
+
     header {
       text-align: center;
-      padding: 26px 14px 18px;
+      margin-bottom: 24px;
+      padding: 18px 14px;
+      background: linear-gradient(180deg, #1b152b 0%, #120e1d 100%);
+      border: 1px solid rgba(245, 180, 0, 0.22);
+      border-radius: 18px;
     }
 
     .top-badge {
       display: inline-block;
-      background: rgba(245, 184, 0, 0.12);
-      color: var(--gold);
-      border: 1px solid var(--border-gold);
-      padding: 5px 18px;
+      background: rgba(245, 180, 0, 0.14);
+      color: #f5b400;
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     header h1 {
-      color: var(--gold);
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 28px;
+      color: #ffffff;
       margin-bottom: 8px;
     }
 
     header p {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      max-width: 520px;
-      margin: 0 auto;
+      color: #c8c2d8;
+      font-size: 14px;
     }
 
-    /* شبكة المنتجات (عمودان مثل الموبايل تماماً) */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 10px 12px 36px;
-    }
-
-    .products-grid {
+    #productsGrid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: #181326;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
     .card-img-wrap {
-      padding: 10px 10px 0;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #100c1a;
+      overflow: hidden;
     }
 
     .card-img-wrap img {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      height: 100%;
       object-fit: cover;
-      border-radius: 12px;
       display: block;
-      background: #0b0912;
     }
 
     .card-type-bar {
-      background: linear-gradient(90deg, #4c1d95, #6d28d9, #4c1d95);
+      background: #5b21b6;
       color: #ffffff;
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 6px 8px;
-      margin-top: 10px;
+      padding: 6px 10px;
     }
 
     .card-body {
-      padding: 10px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       flex: 1;
     }
 
     .card-code {
-      text-align: left;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 800;
       color: #ffffff;
+      text-align: left;
       direction: ltr;
     }
 
     .info-box {
-      background: var(--bg-inner);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 8px 10px;
+      background: #221b36;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      text-align: left;
     }
 
     .info-duration {
-      font-size: 12.5px;
-      color: var(--text-muted);
+      font-size: 14px;
+      color: #d6d0e6;
       font-weight: 600;
     }
 
     .info-price {
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 800;
-      color: var(--gold);
+      color: #f5b400;
     }
 
     .spacer-box {
-      background: var(--bg-inner);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      height: 140px;
-      padding: 10px 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: right;
-      line-height: 1.6 ;
-      direction: rtl;
-      white-space: normal;
-      word-wrap: normal;
-      overflow-wrap: normal;
-      word-break: normal;
-      
+      background: #221b36;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #cfc9df;
+      min-height: 44px;
     }
 
     .btn-order {
-      margin-top: auto;
       width: 100%;
-      background: linear-gradient(180deg, var(--gold-hover), var(--gold));
-      color: #111111;
+      padding: 12px 14px;
       border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
+      border-radius: 12px;
+      background: #f5b400 !important;
+      color: #111111 !important;
+      font-size: 16px;
       font-weight: 800;
-      cursor: pointer;
+      cursor: pointer !important;
+      position: relative !important;
+      z-index: 20 !important;
+      margin-top: auto;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-order:hover {
+      filter: brightness(1.05);
     }
 
     .btn-order:active {
-      transform: scale(0.98);
+      transform: scale(0.99);
     }
 
-    footer {
-      text-align: center;
-      padding: 18px 12px 26px;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* نافذة إتمام طلب الاشتراك */
-    .modal-overlay {
-      display: none;
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 1000;
+      background: rgba(5, 3, 10, 0.82);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
+      z-index: 9999;
       overflow-y: auto;
     }
 
-    .modal-overlay.active {
+    .modal-backdrop.active {
       display: flex;
     }
 
-    .modal-box {
-      background: #161324;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
+    .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 18px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      background: #171225;
+      border: 1px solid rgba(245, 180, 0, 0.3);
+      border-radius: 20px;
+      padding: 18px 16px 24px;
+      color: #ffffff;
+      position: relative;
     }
 
     .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .modal-header h2 {
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 20px;
+      color: #ffffff;
     }
 
     .btn-close {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: none;
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #261e3d;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .order-summary-box {
-      background: linear-gradient(135deg, #271e42, #1d1832);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 12px;
+    .order-summary {
+      background: #2c1f4a;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 14px;
-      font-size: 13.5px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      font-size: 14px;
+      line-height: 1.7;
     }
 
-    .order-summary-box span {
-      color: var(--gold);
+    .order-summary span {
       font-weight: 700;
+      color: #f5b400;
     }
 
-    .form-group {
-      margin-bottom: 12px;
+    .trial-request-box {
+      display: none;
+      background: rgba(245, 180, 0, 0.14);
+      border: 1.5px solid #f5b400;
+      color: #ffdf78;
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s ease;
     }
 
-    .form-group label {
+    .trial-request-box.show {
       display: block;
-      font-size: 13.5px;
+    }
+
+    .trial-request-box:hover {
+      background: rgba(245, 180, 0, 0.24);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 14px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #ffffff;
+      color: #f3effc;
     }
 
-    .form-group input[type="text"],
-    .form-group input[type="tel"] {
+    .field-group input[type="text"],
+    .field-group input[type="tel"] {
       width: 100%;
-      background: #100d1a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
       padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #221b36;
       color: #ffffff;
       font-size: 14px;
-      outline: none;
     }
 
-    .form-group input:focus {
-      border-color: var(--gold);
-    }
-
-    /* بيانات الحساب المصرفي للتحويل */
-    .bank-section {
-      background: #120f1d;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .bank-box {
+      background: #221b36;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      padding: 14px 12px;
-      margin: 14px 0;
+      padding: 14px;
+      margin-bottom: 16px;
     }
 
-    .bank-section-title {
-      color: var(--gold);
-      font-size: 14.5px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 12px;
+    .bank-box h3 {
+      font-size: 16px;
+      color: #f5b400;
+      margin-bottom: 10px;
     }
 
-    .bank-card-white {
+    .bank-preview {
       background: #ffffff;
-      color: #111827;
+      color: #111111;
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
-      font-size: 12.5px;
-    }
-
-    .bank-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    .bank-card-header .service-name {
-      color: #111827;
-    }
-
-    .bank-card-header .bank-name {
-      color: #0284c7;
+      font-size: 13px;
     }
 
     .bank-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
       gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid #ececec;
     }
 
-    .bank-row .label {
-      color: #4b5563;
-      font-weight: 700;
-    }
-
-    .bank-row .val {
-      color: #111827;
-      font-weight: 800;
-    }
-
-    .bank-pill {
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-family: monospace;
-      font-size: 11.5px;
-      direction: ltr;
-    }
-
-    /* أزرار النسخ */
-    .copy-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .bank-row:last-child {
+      border-bottom: none;
     }
 
     .copy-card {
-      background: #1a162b;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #191329;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 10px 12px;
+      margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .copy-card-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    .copy-card:last-child {
+      margin-bottom: 0;
     }
 
-    .copy-card-text small {
-      color: var(--text-muted);
-      font-size: 11.5px;
-    }
-
-    .copy-card-text strong {
-      color: var(--gold);
+    .copy-meta {
       font-size: 13px;
-      line-height: 1.4;
-      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .copy-meta small {
+      display: block;
+      color: #b7b0cc;
+      margin-bottom: 2px;
     }
 
     .btn-copy {
-      background: linear-gradient(180deg, var(--purple-btn-hover), var(--purple-btn));
+      background: #6d28d9;
       color: #ffffff;
       border: none;
       border-radius: 9px;
-      padding: 9px 14px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      min-width: 105px;
       white-space: nowrap;
     }
 
-    .btn-copy.copied {
-      background: var(--success);
+    .receipt-box {
+      margin-bottom: 16px;
     }
 
-    /* صورة إيصال التحويل (إجبارية) */
-    .upload-section {
-      margin: 14px 0;
-    }
-
-    .upload-section label {
+    .receipt-label {
       display: block;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
       margin-bottom: 8px;
     }
 
-    .upload-section input[type="file"] {
+    .file-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-submit-order {
       width: 100%;
-      color: #e2e8f0;
-      font-size: 13px;
-    }
-
-    .preview-img {
-      display: none;
-      margin-top: 10px;
-      max-width: 100%;
-      max-height: 170px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-    }
-
-    .error-msg {
-      display: none;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: linear-gradient(180deg, var(--gold-hover), var(--gold));
-      color: #111111;
+      padding: 13px 16px;
       border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 16px;
+      border-radius: 13px;
+      background: #f5b400;
+      color: #111111;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: #9f98b5;
+      font-size: 13px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 23px;
+      }
+
+      #productsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-body {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .card-code {
+        font-size: 14px;
+      }
+
+      .info-price {
+        font-size: 15px;
+      }
+
+      .spacer-box {
+        font-size: 12px;
+        padding: 8px;
+      }
+
+      .btn-order {
+        font-size: 14px;
+        padding: 10px 8px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <div class="top-badge">منصة الاشتراكات الرقمية المعتمدة</div>
+      <h1>متجر السيطرة TV</h1>
+      <p>اختر باقتك المفضلة بأعلى جودة وأسرع تفعيل، واضغط على «اطلب الآن» لإتمام طلبك مباشرة</p>
+    </header>
 
-  <header>
-    <div class="top-badge">منصة الاشتراكات الرقمية المعتمدة</div>
-    <h1>متجر السيطرة TV</h1>
-    <p>اختر باقتك المفضلة بأعلى جودة وأسرع تفعيل، واضغط على «اطلب الآن» لإتمام طلبك مباشرة</p>
-  </header>
+    <main>
+      <div id="productsGrid"></div>
+    </main>
 
-  <main class="container">
-    <div class="products-grid" id="productsGrid"></div>
-  </main>
+    <footer>
+      متجر السيطرة TV © 2026 — جميع الحقوق محفوظة
+    </footer>
+  </div>
 
-  <footer>
-    متجر السيطرة TV &copy; 2026 — جميع الحقوق محفوظة
-  </footer>
-
-  <!-- نافذة إتمام طلب الاشتراك -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal-box">
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
       <div class="modal-header">
-        <button type="button" class="btn-close" onclick="closeOrderModal()">&times;</button>
-        <h2>إتمام طلب الاشتراك</h2>
+        <h2 id="orderModalTitle">إتمام طلب الاشتراك</h2>
+        <button type="button" class="btn-close" id="closeOrderModal" aria-label="إغلاق">×</button>
       </div>
 
-      <div class="order-summary-box" id="orderSummary"></div>
+      <div class="order-summary" id="orderSummary"></div>
 
-      <div class="form-group">
-        <label for="fullNameInput">الاسم الثلاثي</label>
-        <input type="text" id="fullNameInput" placeholder="اكتب اسمك الثلاثي هنا..." />
+      <div class="trial-request-box" id="askTrialBox">
+        أظغط لطلب كود تجريبي
       </div>
 
-      <div class="form-group">
-        <label for="phoneInput">رقم الهاتف</label>
-        <input type="tel" id="phoneInput" placeholder="مثال: 0912345678" />
-      </div>
-
-      <div class="bank-section">
-        <div class="bank-section-title">بيانات الحساب المصرفي للتحويل</div>
-
-        <div class="bank-card-white">
-          <div class="bank-card-header">
-            <span class="service-name">الجمهورية ون باي</span>
-            <span class="bank-name">مصرف الجمهورية</span>
-          </div>
-          <div class="bank-row">
-            <span class="label">الاسم</span>
-            <span class="val">أمجد محمد لامين</span>
-          </div>
-          <div class="bank-row">
-            <span class="label">المصرف</span>
-            <span class="val">مصرف الجمهورية</span>
-          </div>
-          <div class="bank-row">
-            <span class="label">رقم الحساب</span>
-            <span class="val bank-pill">095201000055029</span>
-          </div>
-          <div class="bank-row">
-            <span class="label">IBAN</span>
-            <span class="val bank-pill">LY73002095095201000055029</span>
-          </div>
+      <form id="orderForm">
+        <div class="field-group">
+          <label for="customerName">الاسم الثلاثي</label>
+          <input type="text" id="customerName" placeholder="اكتب اسمك الثلاثي هنا..." required />
         </div>
 
-        <div class="copy-list">
+        <div class="field-group">
+          <label for="customerPhone">رقم الهاتف</label>
+          <input type="tel" id="customerPhone" placeholder="مثال: 0912345678" required />
+        </div>
+
+        <div class="bank-box">
+          <h3>بيانات الحساب المصرفي للتحويل</h3>
+
+          <div class="bank-preview">
+            <div class="bank-row">
+              <span>الاسم</span>
+              <strong>أمجد محمد لامين</strong>
+            </div>
+            <div class="bank-row">
+              <span>المصرف</span>
+              <strong>مصرف الجمهورية</strong>
+            </div>
+            <div class="bank-row">
+              <span>الفرع</span>
+              <strong>الجمهورية ون باي</strong>
+            </div>
+            <div class="bank-row">
+              <span>رقم الحساب</span>
+              <strong>095201000055029</strong>
+            </div>
+            <div class="bank-row">
+              <span>IBAN</span>
+              <strong>LY73002095095201000055029</strong>
+            </div>
+          </div>
+
           <div class="copy-card">
-            <div class="copy-card-text">
+            <div class="copy-meta">
               <small>اسم المستفيد</small>
               <strong>أمجد محمد لامين</strong>
             </div>
-            <button type="button" class="btn-copy" onclick="copyText('أمجد محمد لامين', this)">نسخ الاسم</button>
+            <button type="button" class="btn-copy" data-copy="أمجد محمد لامين">نسخ الاسم</button>
           </div>
 
           <div class="copy-card">
-            <div class="copy-card-text">
+            <div class="copy-meta">
               <small>المصرف / الفرع</small>
               <strong>مصرف الجمهورية - الجمهورية ون باي</strong>
             </div>
-            <button type="button" class="btn-copy" onclick="copyText('مصرف الجمهورية - الجمهورية ون باي', this)">نسخ الفرع</button>
+            <button type="button" class="btn-copy" data-copy="مصرف الجمهورية - الجمهورية ون باي">نسخ الفرع</button>
           </div>
 
           <div class="copy-card">
-            <div class="copy-card-text">
+            <div class="copy-meta">
               <small>رقم الحساب</small>
-              <strong style="direction:ltr; text-align:right;">095201000055029</strong>
+              <strong>095201000055029</strong>
             </div>
-            <button type="button" class="btn-copy" onclick="copyText('095201000055029', this)">نسخ الحساب</button>
+            <button type="button" class="btn-copy" data-copy="095201000055029">نسخ الحساب</button>
           </div>
 
           <div class="copy-card">
-            <div class="copy-card-text">
+            <div class="copy-meta">
               <small>رقم IBAN</small>
-              <strong style="direction:ltr; text-align:right;">LY73002095095201000055029</strong>
+              <strong>LY73002095095201000055029</strong>
             </div>
-            <button type="button" class="btn-copy" onclick="copyText('LY73002095095201000055029', this)">نسخ IBAN</button>
+            <button type="button" class="btn-copy" data-copy="LY73002095095201000055029">نسخ IBAN</button>
           </div>
         </div>
-      </div>
 
-      <!-- صورة إيصال التحويل (إجبارية) فقط -->
-      <div class="upload-section">
-        <label for="transferProofFile">صورة إيصال التحويل (إجبارية)</label>
-        <input type="file" id="transferProofFile" accept="image/*" onchange="handleProofPreview(event)" />
-        <img id="proofPreviewImg" class="preview-img" alt="معاينة صورة إيصال التحويل" />
-      </div>
+        <div class="receipt-box">
+          <label class="receipt-label" for="receiptFile">صورة إيصال التحويل (إجبارية)</label>
+          <div class="file-row">
+            <input type="file" id="receiptFile" accept="image/*" required />
+          </div>
+        </div>
 
-      <div class="error-msg" id="orderErrorMsg"></div>
-
-      <button type="button" class="btn-submit" id="submitOrderBtn" onclick="sendWhatsAppOrder()">
-        اطلب الآن
-      </button>
+        <button type="submit" class="btn-submit-order">اطلب الآن</button>
+        <div class="error-msg" id="orderErrorMsg"></div>
+      </form>
     </div>
   </div>
 
   <script>
-    // رقم واتساب المتجر بصيغة دولية بدون +
-    const MERCHANT_PHONE = "218920257398";        
+    const WHATSAPP_NUMBER = "218920257398";
 
-    // مفتاح ImgBB لرفع صورة إيصال التحويل
-    const IMGBB_API_KEY = "f8378d00727d5c6ccfc892f21401ae52";      
+    const TRIAL_SERVERS = [
+      "NOVA",
+      "نوفا",
+      "STRONG",
+      "STRONG 8K",
+      "سترونق",
+      "سترونق 8K",
+      "MAVEN",
+      "مافين",
+      "NEO 4KPRO",
+      "NEO4KPRO"
+    ];
 
-    // جميع الباقات والأسعار والمدد كما في النسخة الحية بلا أي تحريف
+    const NOVA_DESC = "سيرفر NOVA مصمم للعمل بكفاءة حتى مع سرعات الإنترنت الضعيفة من 1 إلى 2.5 ميجا. استمتع بمشاهدة مستقرة وأداء سلس دون الحاجة إلى إنترنت سريع.";
+    const STRONG_DESC = "سيرفر STRONG من أفضل السيرفرات، يوفر أداءً قوياً وتشغيلاً مميزاً للقنوات والمحتوى. يعمل بكفاءة مع سرعة إنترنت من 4 إلى 8 ميجا لتجربة مشاهدة مستقرة.";
+
     const PRODUCTS = [
+      {
+        code: "TOD 4k",
+        activation: "إيميل شخصي",
+        duration: "شهر",
+        price: "200 د.ل",
+        image: "ith1.jpg",
+        desc: "اشتراك TOD بجودة 4K فائقة الوضوح لمتابعة المباريات والبرامج. حساب على إيميلك الشخصي، والدفع متاح عن طريق حوالة مصرفية."
+      },
       {
         code: "TOD HD",
         activation: "إيميل شخصي",
         duration: "شهر",
         price: "45 د.ل",
         image: "ith2.jpg",
-        desc:     
-"اشتراك TOD HD مخصص للمشاهدة على الهاتف المحمول. تفعيل سريع، والدفع متاح عن طريق حوالة مصرفية." ,
+        desc: "اشتراك TOD HD مخصص للمشاهدة على الهاتف المحمول. تفعيل سريع، والدفع متاح عن طريق حوالة مصرفية."
       },
       {
-        code: "TOD 4k",
+        code: "NETFLIX",
         activation: "إيميل شخصي",
-        duration: "شهر",  
-        price: "200 د.ل",
-        image: "ith1.jpg",
-        desc:  
-"اشتراك TOD بجودة 4K فائقة الوضوح لمتابعة المباريات والبرامج. حساب على إيميلك الشخصي، والدفع متاح عن طريق حوالة مصرفية."    ,
+        duration: "شهر",
+        price: "140 د.ل",
+        image: "ith3.jpg",
+        desc: "حساب نتفلكس كامل لمدة شهر، يدعم 5 أشخاص مع إمكانية المشاهدة على عدة أجهزة."
       },
       {
         code: "NETFLIX",
@@ -626,42 +603,23 @@
         duration: "أسبوع",
         price: "15 د.ل",
         image: "ith11.jpg",
-        desc:     " اشتراك نتفلكس لمدة أسبوع، ملف واحد لمشاهدة الأفلام والمسلسلات. مدة الاشتراك 7 أيام من تاريخ التفعيل"  ,
-      },
-      {            
-        code: "NETFLIX",
-        activation: "إيميل شخصي",    
-        duration: "شهر",
-        price: "140 د.ل",
-        image: "ith3.jpg",
-        desc: "حساب نتفلكس كامل لمدة شهر، يدعم 5 أشخاص مع إمكانية المشاهدة على عدة أجهزة.",
-      },
-      {
-        code: "TOD FHD",
-        activation: "حساب جاهز ورقم كلمة مرور",
-        duration: "6 شهور",
-        price: "200 د.ل",
-        image: "ith4.jpg",                                                                                                                      
-        desc:   " حساب TOD جاهز برقم وكلمة مرور لمدة 6 شهور. مخصص للموبايل، والدفع متاح عن طريق حوالة مصرفية"
-  ,
+        desc: "اشتراك نتفلكس لمدة أسبوع، ملف واحد لمشاهدة الأفلام والمسلسلات. مدة الاشتراك 7 أيام من تاريخ التفعيل"
       },
       {
         code: "TOD FHD",
         activation: "حساب جاهز ورقم كلمة مرور",
         duration: "3 شهور",
         price: "120 د.ل",
-        image: "ith4.jpg",                                                                                                         
-        desc:   " حساب TOD جاهز برقم وكلمة مرور لمدة 3 شهور. مخصص للموبايل، والدفع متاح عن طريق حوالة مصرفية"
-  ,
+        image: "ith4.jpg",
+        desc: "حساب TOD جاهز برقم وكلمة مرور لمدة 3 شهور. مخصص للموبايل، والدفع متاح عن طريق حوالة مصرفية"
       },
       {
-        code: "NEO 4KPRO",
-        activation: "حساب كامل",
-        duration: "شهر",
-        price: "25 د.ل",
-        image: "ith9.jpg",                                                                                                                                                                
-        desc:" سيرفر NEO 4KPRO لمتابعة المباريات بدقة تصل إلى 4K، مع مشاهدة سلسة وأداء مميز. اشتراك لمدة شهر، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية."
-,
+        code: "TOD FHD",
+        activation: "حساب جاهز ورقم كلمة مرور",
+        duration: "6 شهور",
+        price: "200 د.ل",
+        image: "ith4.jpg",
+        desc: "حساب TOD جاهز برقم وكلمة مرور لمدة 6 شهور. مخصص للموبايل، والدفع متاح عن طريق حوالة مصرفية"
       },
       {
         code: "TOD FHD",
@@ -669,15 +627,15 @@
         duration: "سنة",
         price: "330 د.ل",
         image: "ith4.jpg",
-        desc:     " اشتراك TOD بجودة FHD لمدة سنة كاملة لمتابعة المباريات والبرامج. حساب جاهز برقم وكلمة مرور، والدفع متاح عن طريق حوالة مصرفية"  ,
+        desc: "اشتراك TOD بجودة FHD لمدة سنة كاملة لمتابعة المباريات والبرامج. حساب جاهز برقم وكلمة مرور، والدفع متاح عن طريق حوالة مصرفية"
       },
       {
         code: "NEO 4KPRO",
         activation: "حساب كامل",
-        duration: "6 شهور",
-        price: "95 د.ل",
+        duration: "شهر",
+        price: "25 د.ل",
         image: "ith9.jpg",
-        desc :"سيرفر NEO 4KPRO لمتابعة المباريات بدقة تصل إلى 4K وتجربة مشاهدة سلسة ومميزة. اشتراك لمدة 6 شهور، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية" ,
+        desc: "سيرفر NEO 4KPRO لمتابعة المباريات بدقة تصل إلى 4K، مع مشاهدة سلسة وأداء مميز. اشتراك لمدة شهر، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية."
       },
       {
         code: "NEO 4KPRO",
@@ -685,53 +643,87 @@
         duration: "3 شهور",
         price: "65 د.ل",
         image: "ith9.jpg",
-        desc:" استمتع بمتابعة المباريات بدقة تصل إلى 4K عبر سيرفر NEO 4KPRO بمشاهدة سلسة. اشتراك لمدة 3 شهور، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية"  ,
+        desc: "استمتع بمتابعة المباريات بدقة تصل إلى 4K عبر سيرفر NEO 4KPRO بمشاهدة سلسة. اشتراك لمدة 3 شهور، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية"
       },
       {
-        code: "MAVEN IPTV",
+        code: "NEO 4KPRO",
         activation: "حساب كامل",
-        duration: "3 شهور",
-        price: "35 د.ل",
-        image: "ith10.jpg",                                                                                                                                                                                                                                                                      
-        desc:     " سيرفر MAVIN لمتابعة المباريات والمحتوى الرياضي بمشاهدة سلسة وأداء مميز. اشتراك لمدة 3 شهور، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية."
-                 
-                                   
-
-
-      },                                                                                                                                                             
-      
+        duration: "6 شهور",
+        price: "95 د.ل",
+        image: "ith9.jpg",
+        desc: "سيرفر NEO 4KPRO لمتابعة المباريات بدقة تصل إلى 4K وتجربة مشاهدة سلسة ومميزة. اشتراك لمدة 6 شهور، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية"
+      },
       {
         code: "NEO 4KPRO",
         activation: "حساب كامل",
         duration: "سنة",
         price: "190 د.ل",
         image: "ith9.jpg",
-        desc:  " تابع المباريات بدقة تصل إلى 4K مع سيرفر NEO 4KPRO ومشاهدة سلسة طوال مدة الاشتراك. اشتراك لمدة سنة كاملة، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية."   ,
+        desc: "تابع المباريات بدقة تصل إلى 4K مع سيرفر NEO 4KPRO ومشاهدة سلسة طوال مدة الاشتراك. اشتراك لمدة سنة كاملة، سرعة إنترنت من 3 إلى 4 ميقا، والدفع متاح عن طريق حوالة مصرفية."
+      },
+      {
+        code: "MAVEN IPTV",
+        activation: "حساب كامل",
+        duration: "3 شهور",
+        price: "35 د.ل",
+        image: "ith10.jpg",
+        desc: "سيرفر MAVIN لمتابعة المباريات والمحتوى الرياضي بمشاهدة سلسة وأداء مميز. اشتراك لمدة 3 شهور، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية."
+      },
+      {
+        code: "MAVEN IPTV",
+        activation: "حساب كامل",
+        duration: "6 شهور",
+        price: "60 د.ل",
+        image: "ith10.jpg",
+        desc: "استمتع بمتابعة المباريات عبر سيرفر MAVIN مع تجربة مشاهدة سلسة ومريحة. اشتراك لمدة 6 شهور، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية"
       },
       {
         code: "MAVEN IPTV",
         activation: "حساب كامل",
         duration: "سنة",
         price: "115 د.ل",
-        image: "ith10.jpg",                                                                                                                                                                            
-        desc: " سيرفر MAVIN لمتابعة المباريات والاستمتاع بالمحتوى الرياضي طوال مدة الاشتراك. اشتراك لمدة سنة كاملة، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية."
-                    ,
-      },
-      {
-        code: "MAVEN IPTV",
-        activation: "حساب كامل",
-        duration: "6 شهور",  
-        price: "60 د.ل",
         image: "ith10.jpg",
-        desc:      " استمتع بمتابعة المباريات عبر سيرفر MAVIN مع تجربة مشاهدة سلسة ومريحة. اشتراك لمدة 6 شهور، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية"                                                                     ,
+        desc: "سيرفر MAVIN لمتابعة المباريات والاستمتاع بالمحتوى الرياضي طوال مدة الاشتراك. اشتراك لمدة سنة كاملة، سرعة الإنترنت المطلوبة من 2 إلى 3 ميقا، والدفع متاح عن طريق حوالة مصرفية."
       },
       {
-        code: "GhatGPT",
+        code: "TOD NOVA",
         activation: "حساب كامل",
         duration: "شهر",
-        price: "45 د.ل",
-        image: "ith6.jpg",
-        desc: "اشتراك GhatGPT للإستفادة من أدوات الذكاء الإصطناعي والميزات المتقدمة.حساب كامل لمدة شهر,والدفع متاح عن طريق حوالة مصرفية",
+        price: "40 د.ل",
+        image: "ith12.jpg",
+        desc: NOVA_DESC
+      },
+      {
+        code: "TOD NOVA",
+        activation: "حساب كامل",
+        duration: "6 شهور",
+        price: "95 د.ل",
+        image: "ith12.jpg",
+        desc: NOVA_DESC
+      },
+      {
+        code: "TOD NOVA",
+        activation: "حساب كامل",
+        duration: "سنة",
+        price: "110 د.ل",
+        image: "ith12.jpg",
+        desc: NOVA_DESC
+      },
+      {
+        code: "TOD STRONG 8K",
+        activation: "حساب كامل",
+        duration: "شهر",
+        price: "55 د.ل",
+        image: "ith13.jpg",
+        desc: STRONG_DESC
+      },
+      {
+        code: "TOD STRONG 8K",
+        activation: "حساب كامل",
+        duration: "سنة",
+        price: "320 د.ل",
+        image: "ith13.jpg",
+        desc: STRONG_DESC
       },
       {
         code: "Vip",
@@ -739,15 +731,15 @@
         duration: "شهر",
         price: "45 د.ل",
         image: "ith5.jpg",
-        desc: "اشتراك شاهد ViP لمتابعة أحدث الأفلام والمسلسلات والبرامج المتنوعة.حساب كامل لمدة شهر ,والدفع متاح عن طريق حوالة مصرفية",
+        desc: "اشتراك شاهد ViP لمتابعة أحدث الأفلام والمسلسلات والبرامج المتنوعة.حساب كامل لمدة شهر ،والدفع متاح عن طريق حوالة مصرفية"
       },
       {
-        code: "WATCH IT",
+        code: "GhatGPT",
         activation: "حساب كامل",
         duration: "شهر",
         price: "45 د.ل",
-        image: "ith8.jpg",
-        desc: "استمتع بمشاهدة المسلسلات والأفلام والبرامج المتنوعة عبر WATCH lT حساب كامل لمدة شهر والدفع متاح عن طريق حوالة مصرفية",
+        image: "ith6.jpg",
+        desc: "اشتراك GhatGPT للإستفادة من أدوات الذكاء الإصطناعي والميزات المتقدمة.حساب كامل لمدة شهر،والدفع متاح عن طريق حوالة مصرفية"
       },
       {
         code: "CapCut",
@@ -755,167 +747,175 @@
         duration: "شهر",
         price: "45 د.ل",
         image: "ith7.jpg",
-        desc: "اشتراك CapCut للإستفادة من أدوات المونتاج الإحترافية والميزات المميزة.حساب كامل والدفع متاح عنطريق حوالة مصرفية",
+        desc: "اشتراك CapCut للإستفادة من أدوات المونتاج الإحترافية والميزات المميزة.حساب كامل والدفع متاح عنطريق حوالة مصرفية"
+      },
+      {
+        code: "WATCH IT",
+        activation: "حساب كامل",
+        duration: "شهر",
+        price: "45 د.ل",
+        image: "ith8.jpg",        
+        desc: "استمتع بمشاهدة المسلسلات والأفلام والبرامج المتنوعة عبر WATCH IT حساب كامل لمدة شهر والدفع متاح عن طريق حوالة مصرفية"
       }
     ];
 
     let currentOrder = null;
 
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      grid.innerHTML = PRODUCTS.map((item, index) => `
-        <div class="card">
-          <div class="card-img-wrap">
-            <img src="${item.image}" alt="${item.code}" loading="lazy" />
-          </div>
-          <div class="card-type-bar">${item.activation}</div>
-          <div class="card-body">
-            <div class="card-code">${item.code}</div>
-            <div class="info-box">
-              <div class="info-duration">${item.duration}</div>
-              <div class="info-price">${item.price}</div>
-            </div>
-            <div class="spacer-box">${item.desc || ""}</div>
-            <button type="button" class="btn-order" onclick="openOrderModal(${index})">
-              اطلب الآن
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openOrderModal(index) {
-      currentOrder = PRODUCTS[index];
-      const summary = document.getElementById("orderSummary");
-      summary.innerHTML = `
-        <div>الباقة: <span>${currentOrder.code}</span></div>
-        <div>نوع التفعيل: <span>${currentOrder.activation}</span></div>
-        <div>المدة: <span>${currentOrder.duration}</span> | السعر: <span>${currentOrder.price}</span></div>
-      `;
-
-      const errorMsg = document.getElementById("orderErrorMsg");
-      errorMsg.style.display = "none";
-      errorMsg.textContent = "";
-
-      document.getElementById("orderModal").classList.add("active");
-    }
-
-    function closeOrderModal() {
-      document.getElementById("orderModal").classList.remove("active");
-    }
-
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const originalText = btn.textContent;
-        btn.textContent = "تم النسخ ✓";
-        btn.classList.add("copied");
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.classList.remove("copied");
-        }, 1500);
+    function isTrialEligible(item) {
+      if (!item) return false;
+      const combinedText = ((item.code || "") + " " + (item.desc || "")).toLowerCase();
+      return TRIAL_SERVERS.some(function (srv) {
+        return combinedText.indexOf(srv.toLowerCase()) !== -1;
       });
     }
 
-    function handleProofPreview(event) {
-      const file = event.target.files[0];
-      const preview = document.getElementById("proofPreviewImg");
-      if (!file) {
-        preview.style.display = "none";
-        preview.src = "";
-        return;
+    function updateTrialBox(item) {
+      const trialBox = document.getElementById("askTrialBox");
+      if (!trialBox) return;
+      if (isTrialEligible(item)) {
+        trialBox.classList.add("show");
+      } else {
+        trialBox.classList.remove("show");
       }
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        preview.src = e.target.result;
-        preview.style.display = "block";
-      };
-      reader.readAsDataURL(file);
     }
 
-    async function uploadTransferProofToImgBB(file) {
-      const formData = new FormData();
-      formData.append("image", file);
+    function openOrderModal(index) {
+      const safeIndex = Number(index);
+      currentOrder = PRODUCTS[safeIndex] || PRODUCTS[0];
+      if (!currentOrder) return;
 
-      const response = await fetch(
-        "https://api.imgbb.com/1/upload?key=" + encodeURIComponent(IMGBB_API_KEY),
-        {
-          method: "POST",
-          body: formData
+      const summary = document.getElementById("orderSummary");
+      if (summary) {
+        summary.innerHTML =
+          "<div>الباقة: <span>" + currentOrder.code + "</span></div>" +
+          "<div>نوع التفعيل: <span>" + currentOrder.activation + "</span></div>" +
+          "<div>المدة: <span>" + currentOrder.duration + "</span> | السعر: <span>" + currentOrder.price + "</span></div>";
+      }
+
+      updateTrialBox(currentOrder);
+
+      const errEl = document.getElementById("orderErrorMsg");
+      if (errEl) errEl.textContent = "";
+
+      const modal = document.getElementById("orderModal");
+      if (modal) {
+        modal.classList.add("active");
+        modal.style.display = "flex";
+        modal.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      if (modal) {
+        modal.classList.remove("active");
+        modal.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCTS.map(function (item, index) {
+        return (
+          '<div class="card">' +
+            '<div class="card-img-wrap">' +
+              '<img src="' + item.image + '" alt="' + item.code + '" loading="lazy" />' +
+            '</div>' +
+            '<div class="card-type-bar">' + item.activation + '</div>' +
+            '<div class="card-body">' +
+              '<div class="card-code">' + item.code + '</div>' +
+              '<div class="info-box">' +
+                '<div class="info-duration">' + item.duration + '</div>' +
+                '<div class="info-price">' + item.price + '</div>' +
+              '</div>' +
+              '<div class="spacer-box">' + (item.desc || "") + '</div>' +
+              '<button type="button" class="btn-order" data-index="' + index + '">اطلب الآن</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    document.addEventListener("click", function (e) {
+      const orderBtn = e.target.closest(".btn-order");
+      if (orderBtn) {
+        e.preventDefault();
+        const idx = orderBtn.getAttribute("data-index") || 0;
+        openOrderModal(idx);
+        return;
+      }
+
+      const trialBtn = e.target.closest("#askTrialBox");
+      if (trialBtn) {
+        e.preventDefault();
+        const pkgName = currentOrder ? currentOrder.code : "";
+        const msg = pkgName
+          ? "السلام عليكم، أريد طلب كود تجريبي لسيرفر " + pkgName
+          : "السلام عليكم، أريد طلب كود تجريبي";
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      const copyBtn = e.target.closest(".btn-copy");
+      if (copyBtn) {
+        const textToCopy = copyBtn.getAttribute("data-copy") || "";
+        if (navigator.clipboard && textToCopy) {
+          navigator.clipboard.writeText(textToCopy).catch(function () {});
         }
-      );
-
-      const data = await response.json();
-      if (!data.success || !data.data || !data.data.url) {
-        throw new Error("فشل رفع الصورة إلى ImgBB");
-      }
-      return data.data.url;
-    }
-
-    async function sendWhatsAppOrder() {
-      const fullName = document.getElementById("fullNameInput").value.trim();
-      const phone = document.getElementById("phoneInput").value.trim();
-      const proofInput = document.getElementById("transferProofFile");
-      const errorMsg = document.getElementById("orderErrorMsg");
-      const submitBtn = document.getElementById("submitOrderBtn");
-
-      errorMsg.style.display = "none";
-
-      if (!fullName) {
-        errorMsg.textContent = "يرجى إدخال الاسم الثلاثي.";
-        errorMsg.style.display = "block";
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = "تم النسخ";
+        setTimeout(function () {
+          copyBtn.textContent = originalText;
+        }, 1200);
         return;
       }
 
-      if (!phone) {
-        errorMsg.textContent = "يرجى إدخال رقم الهاتف.";
-        errorMsg.style.display = "block";
+      if (e.target.id === "closeOrderModal" || e.target.id === "orderModal") {
+        closeOrderModal();
+      }
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const fileInput = document.getElementById("receiptFile");
+      const errEl = document.getElementById("orderErrorMsg");
+
+      const name = (nameInput.value || "").trim();
+      const phone = (phoneInput.value || "").trim();
+      const hasFile = fileInput && fileInput.files && fileInput.files.length > 0;
+
+      if (!name || !phone || !hasFile) {
+        if (errEl) {
+          errEl.textContent = "يرجى إدخال الاسم الثلاثي ورقم الهاتف واختيار صورة إيصال التحويل.";
+        }
         return;
       }
 
-      if (!proofInput || !proofInput.files || proofInput.files.length === 0) {
-        errorMsg.textContent = "يرجى إرفاق صورة إيصال التحويل أولاً.";
-        errorMsg.style.display = "block";
-        return;
-      }
+      if (errEl) errEl.textContent = "";
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري رفع صورة الإيصال...";
-
-      let proofUrl1 = "";
-      try {
-        proofUrl1 = await uploadTransferProofToImgBB(proofInput.files[0]);
-      } catch (err) {
-        errorMsg.textContent = "تعذر رفع صورة التحويلة، تأكد من الإنترنت وحاول مرة أخرى.";
-        errorMsg.style.display = "block";
-        submitBtn.disabled = false;
-        submitBtn.textContent = "اطلب الآن";
-        return;
-      }
-
-      const message =
-        "متجر السيطرة - طلب اشتراك جديد\n\n" +
-        "الاشتراك: " + (currentOrder?.code || "") + "\n" +
-        "نوع التفعيل: " + (currentOrder?.activation || "") + "\n" +
-        "المدة: " + (currentOrder?.duration || "") + "\n" +
-        "السعر: " + (currentOrder?.price || "") + "\n" +
-        "الاسم الثلاثي: " + fullName + "\n" +
-        "رقم الهاتف: " + phone + "\n" +
-        "رابط صورة التحويلة: " + proofUrl1;
-
-      const whatsappUrl =
-        "https://wa.me/" +
-        MERCHANT_PHONE +
-        "?text=" +
-        encodeURIComponent(message);
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "اطلب الآن";
-
-      window.open(whatsappUrl, "_blank");
-    }
+      const pkg = currentOrder
+        ? currentOrder.code + " (" + currentOrder.duration + " - " + currentOrder.price + ")"
+        : "باقة اشتراك";
+      const lines = [
+        "السلام عليكم، أرغب في إتمام طلب اشتراك:",
+        "الباقة: " + pkg,
+        "الاسم الثلاثي: " + name,
+        "رقم الهاتف: " + phone,
+        "مرفق إيصال التحويل."
+      ];
+      const text = lines.join("\n");
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
 
     renderProducts();
   </script>
 </body>
 </html>
- 
